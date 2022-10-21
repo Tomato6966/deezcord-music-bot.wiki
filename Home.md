@@ -1,3 +1,13 @@
+## Preparation Information
+
+**Software you need:**
+
+ - [nodejs v16+](https://nodejs.org/en/download/) | [Linux Installer](https://github.com/Tomato6966/Debian-Cheat-Sheet-Setup/wiki/3.1-Install-nodejs-and-npm)
+ - [Lavalink and thus java](https://github.com/Tomato6966/deezcord-music-bot/tree/LavalinkServer) with Deezer Setup (check the link for a tutorial)
+ - [postgresQL best with citusdata.com](https://docs.citusdata.com/en/v11.1/installation/single_node_debian.html)
+
+*In this guide you will see how to do all of that!*
+
 # Installation Guide for Deezcord
 
 *This Guide is for debian and ubuntu based linux machines.*
