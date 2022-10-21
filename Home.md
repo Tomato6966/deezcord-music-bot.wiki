@@ -1,0 +1,133 @@
+# Installation Guide for Deezcord
+
+*This Guide is for debian and ubuntu based linux machines.*
+
+## 0. Install Essentials
+```
+apt-get -y install sudo
+apt-get -y install git-all curl jq file unzip make gcc g++ python python-dev libtool build-essential wget zlib1g-dev libncurses5-dev libgdbm-dev libnss3-dev libssl-dev libreadline-dev libffi-dev libsqlite3-dev libbz2-dev htop nano
+```
+
+``` 1. Download Bot
+cd /home
+mkdir DeezCordProject
+cd DeezCordProject
+git clone https://github.com/Tomato6966/deezcord-music-bot
+```
+
+## 2. Install Nodejs v16
+```
+apt update -y
+apt upgrade -y
+apt install -y build-essential curl
+curl -fsSL https://deb.nodesource.com/setup_16.x | bash -
+apt-get install -y nodejs
+```
+
+## 3. Install Java 18
+
+```
+wget https://download.java.net/java/GA/jdk18.0.2.1/db379da656dc47308e138f21b33976fa/1/GPL/openjdk-18.0.2.1_linux-x64_bin.tar.gz
+sudo mkdir -p /usr/lib/jvm
+sudo tar zxvf openjdk-18.0.2.1_linux-x64_bin.tar.gz -C /usr/lib/jvm
+sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk-18.0.2.1/bin/java" 1
+sudo update-alternatives --set java /usr/lib/jvm/jdk-18.0.2.1/bin/java
+java -version
+```
+
+## 4. Install Lavalink
+
+```
+cd /home/DeezCordProject
+mkdir Lavalink
+cd Lavalink
+wget https://github.com/freyacodes/Lavalink/releases/download/3.5.1/Lavalink.jar
+wget https://raw.githubusercontent.com/Tomato6966/deezcord-music-bot/LavalinkServer/application.yml
+```
+
+## 5. Install Database 
+
+Original: https://docs.citusdata.com/en/v11.1/installation/single_node_debian.html
+
+```
+# Add Citus repository for package manager
+curl https://install.citusdata.com/community/deb.sh | sudo bash
+
+# install the server and initialize db
+sudo apt-get -y install postgresql-15-citus-11.1
+
+
+# this user has access to sockets in /var/run/postgresql
+sudo su - postgres
+
+# include path to postgres binaries
+export PATH=$PATH:/usr/lib/postgresql/15/bin
+
+cd ~
+mkdir citus
+initdb -D citus
+
+
+echo "shared_preload_libraries = 'citus'" >> citus/postgresql.conf
+
+
+pg_ctl -D citus -o "-p 9700" -l citus_logfile start
+
+
+psql -p 9700 -c "CREATE EXTENSION citus;"
+
+
+psql -p 9700 -c "select citus_version();"
+```
+
+Now create a User and Password:
+```
+# connect to postgresql
+psql -p 9700
+
+CREATE USER deezcord PASSWORD 'deezcord';
+
+ALTER ROLE deezcord SUPERUSER CREATEDB;
+```
+
+Press `ctrl + a + d` twice to go back to ur root user
+
+The Connection URL is: `postgres://<username>:<password>@<hostname>:<port>/<databasename>`
+so it will be if you followed the example: `postgres://deezcord:deezcord@127.0.0.1:9700/deezcordDb`
+
+## 6. Install Process Manager
+
+```
+npm i -g pm2
+```
+
+## 7. Start Lavalink Server
+
+```
+cd /home/DeezCordProject/Lavalink
+pm2 start --name Lavalink --max-memory-restart 3G java -- -jar Lavalink.jar
+```
+
+## 8. Install Bot Modules
+
+```
+cd /home/DeezCordProject/deezcord-music-bot
+npm install
+```
+
+## 9. Adjust Bot:
+
+Rename `example.env` to `.env` and then fill in everything inside of `.env`
+
+## 10. Start the Bot:
+
+```
+pm2 start .
+```
+
+## 11. Manage Bot and Lavalink
+
+``` 
+pm2 ls
+pm2 <start/restart/stop/delete/flush/log> [ID]
+```
