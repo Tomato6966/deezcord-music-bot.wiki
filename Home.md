@@ -132,6 +132,8 @@ npm install
 
 Rename `example.env` to `.env` and then fill in everything inside of `.env`
 
+- Guide for the .env API Based Data: [Click-Here](https://github.com/Tomato6966/deezcord-music-bot/wiki/Deezcord-Environment-Api-Setup)
+
 ## 10. Start the Bot:
 
 ```
