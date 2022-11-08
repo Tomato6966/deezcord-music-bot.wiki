@@ -54,13 +54,13 @@ java -version
 cd /home/DeezCordProject
 mkdir Lavalink
 cd Lavalink
-wget https://github.com/freyacodes/Lavalink/releases/download/3.5.1/Lavalink.jar
+wget https://github.com/freyacodes/Lavalink/releases/download/3.6l1/Lavalink.jar
 wget https://raw.githubusercontent.com/Tomato6966/deezcord-music-bot/LavalinkServer/application.yml
 ```
 
 ## 5. Install Database 
 
-Original: https://docs.citusdata.com/en/v11.1/installation/single_node_debian.html
+Original Resource: https://docs.citusdata.com/en/v11.1/installation/single_node_debian.html
 
 ```
 # Add Citus repository for package manager
