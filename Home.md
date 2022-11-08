@@ -54,7 +54,7 @@ java -version
 cd /home/DeezCordProject
 mkdir Lavalink
 cd Lavalink
-wget https://github.com/freyacodes/Lavalink/releases/download/3.6l1/Lavalink.jar
+wget https://github.com/freyacodes/Lavalink/releases/download/3.6.2/Lavalink.jar
 wget https://raw.githubusercontent.com/Tomato6966/deezcord-music-bot/LavalinkServer/application.yml
 ```
 
